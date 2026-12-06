@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14408f"/><stop offset="1" stop-color="#0b2d6b"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- generic high-wing trainer, top view, banked toward upper right -->
+  <g transform="translate(236 236) rotate(40) scale(.92) translate(-256 -250)" fill="#fff">
+    <path d="M256 78 C270 78 278 92 278 112 L276 200 L272 330 L266 392 Q256 404 246 392 L240 330 L236 200 L234 112 C234 92 242 78 256 78 Z"/>
+    <path d="M90 214 Q90 196 108 194 L404 194 Q422 196 422 214 L420 230 Q418 244 402 246 L110 246 Q94 244 92 230 Z"/>
+    <path d="M176 362 Q176 350 188 349 L324 349 Q336 350 336 362 L334 372 Q332 382 320 383 L192 383 Q180 382 178 372 Z"/>
+    <rect x="218" y="66" width="76" height="8" rx="4" opacity=".9"/>
+  </g>
+  <circle cx="368" cy="376" r="68" fill="#c8102e" stroke="#0b2d6b" stroke-width="12"/>
+  <path d="M333 378 L358 403 L405 352" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
