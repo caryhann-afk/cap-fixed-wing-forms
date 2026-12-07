@@ -121,7 +121,7 @@ a.form:hover{border-top-color:var(--red);box-shadow:0 6px 20px rgba(11,45,107,.1
     </div>
     <form class="who" id="who" autocomplete="off">
       <h3>Pilot &amp; sortie</h3>
-      <p>Printed in the top margin of each page of the profile. Name, rank and CAPID are remembered; mission and sortie numbers are kept per profile.</p>
+      <p>Printed in the top margin of each page of the profile. Name, rank and CAPID are remembered; mission, sortie and date are kept per profile (date starts as today).</p>
       <div class="flds">
         <label>Rank<select id="f_rank"><option value=""></option>
           <optgroup label="Senior member"><option>SM</option><option>FO</option><option>TFO</option><option>SFO</option><option>2d Lt</option><option>1st Lt</option><option>Capt</option><option>Maj</option><option>Lt Col</option><option>Col</option><option>Brig Gen</option><option>Maj Gen</option></optgroup>
@@ -130,6 +130,7 @@ a.form:hover{border-top-color:var(--red);box-shadow:0 6px 20px rgba(11,45,107,.1
         <label>CAPID<input id="f_capid" inputmode="numeric"></label>
         <label>Mission #<input id="f_msn" autocapitalize="characters"></label>
         <label>Sortie #<input id="f_sortie"></label>
+        <label>Date<input id="f_date" type="date"></label>
       </div>
     </form>
     <div class="body" id="body"></div>
@@ -191,9 +192,11 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let cur=1,st={};
 const key=n=>"fwforms:714:p"+n;
-const PILOT=["rank","name","capid"],SORTIE=["msn","sortie"];
+const PILOT=["rank","name","capid"],SORTIE=["msn","sortie","date"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+" "+MON[+m[2]-1]+" "+m[1]:""};
 const pilot=()=>store.get("fwforms:pilot");
-function fillWho(){const g=pilot();PILOT.forEach(f=>$("f_"+f).value=g[f]||"");SORTIE.forEach(f=>$("f_"+f).value=st["_"+f]||"")}
+function fillWho(){const g=pilot();PILOT.forEach(f=>$("f_"+f).value=g[f]||"");SORTIE.forEach(f=>$("f_"+f).value=st["_"+f]||(f==="date"?today():""))}
 $("who").addEventListener("submit",e=>e.preventDefault());
 $("who").addEventListener("input",e=>{const f=e.target.id.slice(2);
   if(PILOT.includes(f)){const g=pilot();g[f]=e.target.value.trim();store.set("fwforms:pilot",g)}
@@ -263,7 +266,7 @@ async function buildPDF(){
   }
   /* Pilot & sortie line: top margin above the page border (border starts 24 pt from the top edge) */
   const g=pilot(),reg=await out.embedFont(StandardFonts.Helvetica),bold=await out.embedFont(StandardFonts.HelveticaBold);
-  const parts=[["Name:",[g.rank,g.name].filter(Boolean).join(" "),150],["CAPID:",g.capid,50],["Mission #:",st._msn,70],["Sortie #:",st._sortie,45]];
+  const parts=[["Name:",[g.rank,g.name].filter(Boolean).join(" "),150],["CAPID:",g.capid,50],["Mission #:",st._msn,70],["Sortie #:",st._sortie,45],["Date:",fmtDate(st._date||today()),55]];
   for(const pg of pages){
     const mb=pg.getMediaBox(),top=mb.y+mb.height;let size=9,gap=14,x,w;
     const width=sz=>parts.reduce((a,[l,v,blank])=>a+reg.widthOfTextAtSize(l+" ",sz)+(v?bold.widthOfTextAtSize(v,sz):blank*sz/9)+gap,-gap);

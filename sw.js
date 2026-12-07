@@ -1,4 +1,4 @@
-const CACHE = "fw-forms-v5";
+const CACHE = "fw-forms-v6";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "caps-71-4.pdf",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"];
 self.addEventListener("install", e => {
