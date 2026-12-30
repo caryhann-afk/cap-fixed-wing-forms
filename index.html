@@ -25,11 +25,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 h1,h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #ffb020;outline-offset:2px}
-body.is-home .wrap,body.is-home .bar{display:none}body:not(.is-home) .home{display:none}
+body:not(.v-714) .wrap,body.v-home .bar,body:not(.v-home) .home,body:not(.v-fuel) .fuel,body:not(.v-714) .meter{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="is-home">
+<body class="v-home">
 <style>
 .top{background:var(--blue);color:#fff;display:flex;align-items:center;gap:14px;padding:12px max(4vw,14px)}
 .top img{width:52px;height:52px;flex:none}
@@ -57,10 +57,25 @@ a.form:hover{border-top-color:var(--red);box-shadow:0 6px 20px rgba(11,45,107,.1
 .form.soon{border-top-color:var(--line);border-style:dashed;display:grid;place-items:center;text-align:center;color:var(--mute)}
 </style>
 <section class="home" id="home">
+  <form class="who" id="who" autocomplete="off">
+      <h3>Pilot &amp; sortie</h3>
+      <p>Filled in once here and printed across the top of every form that uses it. Date resets to today each new day.</p>
+      <div class="flds">
+        <label>Rank<select id="f_rank"><option value=""></option>
+          <optgroup label="Senior member"><option>SM</option><option>FO</option><option>TFO</option><option>SFO</option><option>2d Lt</option><option>1st Lt</option><option>Capt</option><option>Maj</option><option>Lt Col</option><option>Col</option><option>Brig Gen</option><option>Maj Gen</option></optgroup>
+          <optgroup label="Cadet"><option>C/Amn</option><option>C/A1C</option><option>C/SrA</option><option>C/SSgt</option><option>C/TSgt</option><option>C/MSgt</option><option>C/SMSgt</option><option>C/CMSgt</option><option>C/2d Lt</option><option>C/1st Lt</option><option>C/Capt</option><option>C/Maj</option><option>C/Lt Col</option><option>C/Col</option></optgroup></select></label>
+        <label class="nm">Name<input id="f_name" placeholder="First M. Last" autocapitalize="words"></label>
+        <label>CAPID<input id="f_capid" inputmode="numeric"></label>
+        <label>Mission #<input id="f_msn" autocapitalize="characters"></label>
+        <label>Sortie #<input id="f_sortie"></label>
+        <label>Date<input id="f_date" type="date"></label>
+      </div>
+    </form>
   <h2>Forms</h2>
-  <p>Pick a form. Check the boxes and save the official form with your checkmarks as a PDF to print or upload to WMIRS.</p>
+  <p>Pick a form. Each one saves a PDF to print or upload to WMIRS.</p>
   <div class="forms">
     <a class="form" href="#p1"><span class="id">CAPS 71-4 · 16 May 2024</span><h3>AFAM-approved Proficiency Flight Profiles</h3><p>All 18 profiles. Pick one, check off the items, and save that profile’s pages from CAPS 71-4 as a PDF.</p><span class="go">Open →</span></a>
+    <a class="form" href="#fuel"><span class="id">Photo to PDF</span><h3>Fuel Receipt</h3><p>Take a picture of the fuel receipt and save it as a PDF, with your pilot and sortie info across the top.</p><span class="go">Open →</span></a>
     <div class="form soon"><p>More fixed-wing forms will be added here.</p></div>
   </div>
 </section>
@@ -104,8 +119,12 @@ a.form:hover{border-top-color:var(--red);box-shadow:0 6px 20px rgba(11,45,107,.1
 .subs .it{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;font-size:14.5px;gap:8px}
 .subs .it input{width:18px;height:18px}
 .src{color:var(--mute);font-size:13px;margin-top:18px}
-.who{padding:16px 24px 18px;border-bottom:1px solid var(--line);background:var(--tint)}
-.who h3{font-size:20px;color:var(--blue2);margin:0 0 2px}
+.who{padding:18px 20px 20px;margin:0 0 28px;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:12px;background:var(--sheet)}
+.flds input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
+.flds input::-webkit-date-and-time-value{text-align:left}
+.using{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 24px;background:var(--tint);border-bottom:1px solid var(--line);font-size:14px}
+.using b{color:var(--blue2)}.using a{margin-left:auto;font-weight:600;color:var(--blue2)}
+.who h3{font-size:26px;color:var(--blue2);margin:0 0 2px}
 .who>p{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
 .flds label{font-size:13px;font-weight:600;color:var(--mute)}
@@ -119,23 +138,42 @@ a.form:hover{border-top-color:var(--red);box-shadow:0 6px 20px rgba(11,45,107,.1
       <div class="k" id="pk"></div>
       <h2 id="pt"></h2>
     </div>
-    <form class="who" id="who" autocomplete="off">
-      <h3>Pilot &amp; sortie</h3>
-      <p>Printed in the top margin of each page of the profile. Name, rank and CAPID are remembered; mission, sortie and date are kept per profile (date starts as today).</p>
-      <div class="flds">
-        <label>Rank<select id="f_rank"><option value=""></option>
-          <optgroup label="Senior member"><option>SM</option><option>FO</option><option>TFO</option><option>SFO</option><option>2d Lt</option><option>1st Lt</option><option>Capt</option><option>Maj</option><option>Lt Col</option><option>Col</option><option>Brig Gen</option><option>Maj Gen</option></optgroup>
-          <optgroup label="Cadet"><option>C/Amn</option><option>C/A1C</option><option>C/SrA</option><option>C/SSgt</option><option>C/TSgt</option><option>C/MSgt</option><option>C/SMSgt</option><option>C/CMSgt</option><option>C/2d Lt</option><option>C/1st Lt</option><option>C/Capt</option><option>C/Maj</option><option>C/Lt Col</option><option>C/Col</option></optgroup></select></label>
-        <label class="nm">Name<input id="f_name" placeholder="First M. Last" autocapitalize="words"></label>
-        <label>CAPID<input id="f_capid" inputmode="numeric"></label>
-        <label>Mission #<input id="f_msn" autocapitalize="characters"></label>
-        <label>Sortie #<input id="f_sortie"></label>
-        <label>Date<input id="f_date" type="date"></label>
-      </div>
-    </form>
+    <div class="using" id="using714"></div>
     <div class="body" id="body"></div>
   </section>
 </main>
+
+<style>
+.fuel{max-width:900px;margin:0 auto;padding:22px max(3vw,12px) 140px}
+.fuel .sheet{padding:0 0 20px}
+.shoot{display:flex;flex-wrap:wrap;gap:10px;padding:18px 24px 6px}
+.shoot label{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:10px;border:2px solid var(--blue2);color:var(--blue2);font-weight:600;cursor:pointer;flex:1 1 180px}
+.shoot label.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.shoot input{position:absolute;width:1px;height:1px;opacity:0}
+.hint{padding:0 24px;color:var(--mute);font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:12px 24px 0}
+.shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%;height:210px;object-fit:contain;background:#fff}
+.shot p{margin:0;padding:6px 8px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.shot button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--sheet);color:var(--red);font-weight:600;cursor:pointer}
+.empty{margin:14px 24px 0;padding:28px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute)}
+</style>
+<section class="fuel">
+  <div class="sheet">
+    <div class="head">
+      <a class="back" href="#home">← All forms</a>
+      <div class="k">Photo to PDF</div>
+      <h2>Fuel Receipt</h2>
+    </div>
+    <div class="using" id="usingFuel"></div>
+    <div class="shoot">
+      <label class="pri">Take photo<input type="file" id="cam" accept="image/*" capture="environment"></label>
+      <label>Choose from photos<input type="file" id="lib" accept="image/*" multiple></label>
+    </div>
+    <p class="hint">Lay the receipt flat in good light and fill the frame. Each photo becomes one page.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
 
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--blue);color:#fff;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
@@ -195,13 +233,15 @@ const key=n=>"fwforms:714:p"+n;
 const PILOT=["rank","name","capid"],SORTIE=["msn","sortie","date"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmtDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+" "+MON[+m[2]-1]+" "+m[1]:""};
-const pilot=()=>store.get("fwforms:pilot");
-function fillWho(){const g=pilot();PILOT.forEach(f=>$("f_"+f).value=g[f]||"");SORTIE.forEach(f=>$("f_"+f).value=st["_"+f]||(f==="date"?today():""))}
+/* Shared pilot & sortie info, kept on the home page and used by every form. The date resets to today on a new day. */
+const pilot=()=>{const g=store.get("fwforms:pilot");if(!g.date||g.dateSet!==today()){g.date=today()}return g};
+function fillWho(){const g=pilot();[...PILOT,...SORTIE].forEach(f=>$("f_"+f).value=g[f]||"")}
+function saveWho(e){const f=(e.target.id||"").slice(2);if(![...PILOT,...SORTIE].includes(f))return;
+  const g=store.get("fwforms:pilot");g[f]=e.target.value.trim();if(f==="date")g.dateSet=today();store.set("fwforms:pilot",g)}
 $("who").addEventListener("submit",e=>e.preventDefault());
-$("who").addEventListener("input",e=>{const f=e.target.id.slice(2);
-  if(PILOT.includes(f)){const g=pilot();g[f]=e.target.value.trim();store.set("fwforms:pilot",g)}
-  else if(SORTIE.includes(f)){st["_"+f]=e.target.value.trim();store.set(key(cur),st)}});
-$("who").addEventListener("change",e=>{const f=e.target.id.slice(2);if(f==="rank"){const g=pilot();g.rank=e.target.value;store.set("fwforms:pilot",g)}});
+$("who").addEventListener("input",saveWho);$("who").addEventListener("change",saveWho);
+function using(id){const g=pilot(),v=(l,x)=>`${l} <b>${x?esc(x):"\u2014"}</b>`;
+  $(id).innerHTML=[v("Name:",[g.rank,g.name].filter(Boolean).join(" ")),v("CAPID:",g.capid),v("Mission #:",g.msn),v("Sortie #:",g.sortie),v("Date:",fmtDate(g.date))].map(x=>`<span>${x}</span>`).join("")+`<a href="#home">Edit</a>`}
 const countOf=p=>{const s=store.get(key(p.n));return p.boxes.filter(b=>s[b.id]).length};
 const ind=x=>x>=150?" i2":x>=90?" i1":"";
 
@@ -218,17 +258,22 @@ function render(){
     if(b.k==="ul"||b.k==="ol")return`<${b.k}>${b.items.map(i=>`<li>${esc(i)}</li>`).join("")}</${b.k}>`;
     return box(b,ind(b.x))+(b.subs?`<div class="subs${ind(b.x)}">${b.subs.map(s=>box(s)).join("")}</div>`:"");
   }).join("")+`<p class="src">Text and boxes from CAPS 71-4, 16 May 2024. Save PDF outputs page${p.pages.length>1?"s":""} ${p.pages.join(" and ")} of that document with your checkmarks.</p>`;
-  fillWho();rail();meter();
+  using("using714");rail();meter();
   const a=document.querySelector(".rail [aria-current=true]");if(a&&innerWidth<=820)a.scrollIntoView({inline:"center",block:"nearest"});
 }
 function meter(){const p=P[cur-1],c=p.boxes.filter(b=>st[b.id]).length;$("cnt").textContent=`${c} of ${p.boxes.length} checked`;$("fl").style.width=100*c/p.boxes.length+"%"}
 const msg=t=>$("msg").textContent=t;
+let view="home";
 function route(){
   const m=location.hash.match(/^#p(\d+)$/),n=m?Math.min(18,Math.max(1,+m[1])):0;
-  document.body.classList.toggle("is-home",!n);
-  $("hh").textContent=n?"AFAM-approved Proficiency Flight Profiles":"Fixed Wing Forms";
-  $("hs").textContent=n?"CAPS 71-4 · 16 May 2024":"CAP aircrew forms for TN-173";
-  if(n){cur=n;render();msg("");resetClr()}
+  view=n?"714":location.hash==="#fuel"?"fuel":"home";
+  document.body.className="v-"+view;
+  $("hh").textContent=view==="714"?"AFAM-approved Proficiency Flight Profiles":view==="fuel"?"Fuel Receipt":"Fixed Wing Forms";
+  $("hs").textContent=view==="714"?"CAPS 71-4 · 16 May 2024":view==="fuel"?"Photo to PDF":"CAP aircrew forms for TN-173";
+  msg("");resetClr();
+  if(view==="714"){cur=n;render()}
+  else if(view==="fuel"){using("usingFuel");shots()}
+  else fillWho();
   window.scrollTo({top:0});
 }
 window.addEventListener("hashchange",route);
@@ -243,7 +288,9 @@ $("body").addEventListener("change",e=>{
 let clrT=0;const resetClr=()=>{clearTimeout(clrT);$("clr").textContent="Clear";$("clr").classList.remove("warn")};
 $("clr").addEventListener("click",()=>{
   if(!$("clr").classList.contains("warn")){$("clr").textContent="Tap again";$("clr").classList.add("warn");clrT=setTimeout(resetClr,3500);return}
-  resetClr();store.set(key(cur),{});render();msg("Profile #"+cur+" cleared.");
+  resetClr();
+  if(view==="fuel"){photos=[];savePhotos();shots();msg("Photos cleared.");return}
+  store.set(key(cur),{});render();msg("Profile #"+cur+" cleared.");
 });
 
 /* ---------- PDF: the profile's own pages from CAPS 71-4, with checkmarks in its boxes ---------- */
@@ -264,9 +311,15 @@ async function buildPDF(){
     pg.drawLine({start:a,end:m,thickness:1.4,color:ink,lineCap:1});
     pg.drawLine({start:m,end:z,thickness:1.4,color:ink,lineCap:1});
   }
-  /* Pilot & sortie line: top margin above the page border (border starts 24 pt from the top edge) */
+  await stamp(out,pages);
+  out.setTitle("CAPS 71-4 Profile #"+p.n+" – "+p.title);
+  return out.save();
+}
+/* Pilot & sortie line in the top margin (above the CAPS 71-4 page border, which starts 24 pt from the top edge) */
+async function stamp(out,pages){
+  const {rgb,StandardFonts}=PDFLib;
   const g=pilot(),reg=await out.embedFont(StandardFonts.Helvetica),bold=await out.embedFont(StandardFonts.HelveticaBold);
-  const parts=[["Name:",[g.rank,g.name].filter(Boolean).join(" "),150],["CAPID:",g.capid,50],["Mission #:",st._msn,70],["Sortie #:",st._sortie,45],["Date:",fmtDate(st._date||today()),55]];
+  const parts=[["Name:",[g.rank,g.name].filter(Boolean).join(" "),150],["CAPID:",g.capid,50],["Mission #:",g.msn,70],["Sortie #:",g.sortie,45],["Date:",fmtDate(g.date),55]];
   for(const pg of pages){
     const mb=pg.getMediaBox(),top=mb.y+mb.height;let size=9,gap=14,x,w;
     const width=sz=>parts.reduce((a,[l,v,blank])=>a+reg.widthOfTextAtSize(l+" ",sz)+(v?bold.widthOfTextAtSize(v,sz):blank*sz/9)+gap,-gap);
@@ -279,22 +332,50 @@ async function buildPDF(){
       x+=w+gap;
     }
   }
-  out.setTitle("CAPS 71-4 Profile #"+p.n+" – "+p.title);
+}
+/* ---------- Fuel receipt: photos, one per letter page, with the pilot & sortie line on top ---------- */
+let photos=[];try{photos=JSON.parse(localStorage.getItem("fwforms:fuel"))||[]}catch(e){}
+function savePhotos(){try{localStorage.setItem("fwforms:fuel",JSON.stringify(photos))}catch(e){}}
+function shots(){
+  $("shots").innerHTML=photos.length?photos.map((p,i)=>`<div class="shot"><img src="${p}" alt="Receipt photo ${i+1}"><p>Page ${i+1}<button type="button" data-rm="${i}">Remove</button></p></div>`).join(""):"";
+  if(!photos.length)$("shots").innerHTML='<div class="empty" style="grid-column:1/-1">No receipt yet. Tap Take photo.</div>';
+}
+const toJpeg=file=>new Promise((ok,bad)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.85))};
+  im.onerror=()=>{URL.revokeObjectURL(u);bad(new Error("could not read that picture"))};im.src=u});
+async function addFiles(e){const fs=[...e.target.files];e.target.value="";
+  for(const f of fs){try{photos.push(await toJpeg(f))}catch(err){msg("Could not add a photo: "+err.message)}}
+  savePhotos();shots();if(fs.length)msg(photos.length+" photo"+(photos.length>1?"s":"")+" ready. Tap View PDF or Save PDF.")}
+$("cam").addEventListener("change",addFiles);$("lib").addEventListener("change",addFiles);
+$("shots").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;photos.splice(+b.dataset.rm,1);savePhotos();shots();msg("")});
+async function buildFuel(){
+  if(!photos.length)throw new Error("take a photo of the receipt first");
+  const {PDFDocument}=PDFLib,out=await PDFDocument.create(),pages=[];
+  for(const p of photos){
+    const img=await out.embedJpg(p),pg=out.addPage([612,792]),M=36,top=30;
+    const s=Math.min((612-2*M)/img.width,(792-top-M)/img.height),w=img.width*s,h=img.height*s;
+    pg.drawImage(img,{x:(612-w)/2,y:792-top-h,width:w,height:h});pages.push(pg);
+  }
+  await stamp(out,pages);out.setTitle("Fuel Receipt");
   return out.save();
 }
-const fname=()=>{const p=P[cur-1];return`CAPS 71-4 Profile ${p.n} ${p.title.replace(/[^A-Za-z0-9 ]+/g," ").replace(/\s+/g," ").trim()} ${today()}.pdf`};
+const build=()=>view==="fuel"?buildFuel():buildPDF();
+const fname=()=>{const g=pilot();if(view==="fuel")return`Fuel Receipt${g.msn?" "+g.msn.replace(/[^A-Za-z0-9-]+/g,""):""}${g.sortie?" Sortie "+g.sortie.replace(/[^A-Za-z0-9-]+/g,""):""} ${g.date||today()}.pdf`;
+  const p=P[cur-1];return`CAPS 71-4 Profile ${p.n} ${p.title.replace(/[^A-Za-z0-9 ]+/g," ").replace(/\s+/g," ").trim()} ${today()}.pdf`};
+const doneMsg=()=>view==="fuel"?"Upload it to the WMIRS Sortie Files folder.":"Upload it to the WMIRS Sortie Files folder and indicate \u201cProfile Uploaded\u201d on the CAPF 104.";
 let dl=null;const framed=window.top!==window.self;
 if(!framed){$("prn").hidden=false;$("vprn").hidden=false}
 const blobLink=(bytes,dlname)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));if(dlname)a.download=dlname;else{a.target="_blank";a.rel="noopener"}document.body.appendChild(a);a.click();a.remove()};
 $("pdf").addEventListener("click",async()=>{
   if(!window.PDFLib){msg("PDF engine is still loading – try again in a moment.");return}
-  let bytes;try{msg("Building PDF…");bytes=await buildPDF()}catch(e){msg("Could not build the PDF: "+e.message);return}
-  if(dl){try{await dl.save({filename:fname(),data:bytes});msg("PDF saved. Upload it to the WMIRS Sortie Files folder and indicate “Profile Uploaded” on the CAPF 104.")}
+  let bytes;try{msg("Building PDF…");bytes=await build()}catch(e){msg("Could not build the PDF: "+e.message);return}
+  if(dl){try{await dl.save({filename:fname(),data:bytes});msg("PDF saved. "+doneMsg())}
     catch(e){msg(e&&e.code==="declined"?"Save cancelled.":"Could not save here ("+(e&&e.code||"error")+").")}return}
   if(framed){msg("Saving isn’t available in this view – open the page in a browser.");return}
-  blobLink(bytes,fname());msg("PDF downloaded. Upload it to the WMIRS Sortie Files folder and indicate “Profile Uploaded” on the CAPF 104.");
+  blobLink(bytes,fname());msg("PDF downloaded. "+doneMsg());
 });
-$("prn").addEventListener("click",async()=>{if(!window.PDFLib)return;try{blobLink(await buildPDF())}catch(e){msg("Could not build the PDF: "+e.message)}});
+$("prn").addEventListener("click",async()=>{if(!window.PDFLib)return;try{blobLink(await build())}catch(e){msg("Could not build the PDF: "+e.message)}});
 /* ---------- View PDF: render the same output with pdf.js inside the page ---------- */
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 const loadScript=src=>new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>bad(new Error("could not load the viewer"));document.head.appendChild(s)});
@@ -303,11 +384,11 @@ const viewerLib=()=>viewerReady||(viewerReady=loadScript(PDFJS+"pdf.worker.min.j
 let lastFocus=null,renderTok=0;
 async function openViewer(){
   if(!window.PDFLib){msg("PDF engine is still loading \u2013 try again in a moment.");return}
-  const p=P[cur-1],box=$("vpages"),tok=++renderTok;
-  lastFocus=document.activeElement;$("vt").textContent="CAPS 71-4 \u00b7 Profile #"+p.n;
+  const box=$("vpages"),tok=++renderTok;
+  lastFocus=document.activeElement;$("vt").textContent=view==="fuel"?"Fuel Receipt":"CAPS 71-4 \u00b7 Profile #"+cur;
   box.innerHTML='<p class="vstat">Building preview\u2026</p>';$("viewer").hidden=false;document.body.style.overflow="hidden";$("vclose").focus();
   try{
-    const [bytes]=await Promise.all([buildPDF(),viewerLib()]);
+    const [bytes]=await Promise.all([build(),viewerLib()]);
     const lib=window.pdfjsLib;
     const doc=await lib.getDocument({data:bytes,isEvalSupported:false,disableFontFace:true,useSystemFonts:false}).promise;
     if(tok!==renderTok)return;box.innerHTML="";
